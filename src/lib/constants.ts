@@ -1,0 +1,80 @@
+export const labels: Record<string, string> = {
+  agent: '智能体',
+  agentic: '智能体',
+  agents: '智能体',
+  tool_use: '工具使用',
+  coding_agent: '软件工程',
+  coding: '编程',
+  code: '编程',
+  computer_use: '计算机操作',
+  math: '数学',
+  reasoning: '推理',
+  science: '科学',
+  multimodal: '多模态',
+  professional: '专业任务',
+  vision: '视觉',
+  security: '安全',
+  safety: '安全',
+  long_context: '长上下文',
+  health: '医疗',
+  knowledge: '知识',
+  instruction_following: '指令遵循',
+  biology: '生物',
+  factuality: '事实性',
+  general: '通用',
+  multilingual: '多语言',
+  human_preference: '人类偏好',
+  preference: '人类偏好',
+  ai_research: 'AI 研究',
+  language: '语言',
+  scientific_agent: '科研智能体',
+  spatial_reasoning: '空间推理',
+  legal: '法律',
+  robotics: '机器人',
+  uncategorized: '待分类',
+  embedding: '向量检索',
+  embeddings: '向量检索',
+  retrieval: '检索',
+  audio: '音频',
+  video: '视频',
+};
+export const category = (key: string) => labels[key] || key.replaceAll('_', ' ');
+export const kinds: Record<string, string> = {
+  official: '项目官方',
+  lab: '实验室自报',
+  community: '社区提交',
+  independent: '独立评测',
+  preference: '偏好投票',
+  archive: '历史汇编',
+};
+export const reportKinds: Record<string, string> = {
+  model_card: '模型卡',
+  release_post: '发布公告',
+  technical_report: '技术报告',
+  system_card: '系统卡',
+};
+export const domainGroups: Record<string, string[]> = {
+  'Agent 与工具': ['agent', 'agentic', 'agents', 'tool_use', 'computer_use', 'scientific_agent'],
+  编程与软件工程: ['coding', 'coding_agent', 'code'],
+  数学与推理: ['math', 'reasoning', 'spatial_reasoning'],
+  多模态: ['multimodal', 'vision', 'video', 'audio'],
+  知识与科学: ['knowledge', 'science', 'biology', 'ai_research'],
+  专业领域: ['professional', 'legal', 'health', 'security', 'safety'],
+  语言与对话: ['multilingual', 'instruction_following', 'factuality', 'long_context', 'language'],
+  检索与排序: ['embedding', 'embeddings', 'retrieval'],
+  偏好评测: ['human_preference', 'preference'],
+};
+export const groupOf = (domain: string) =>
+  Object.keys(domainGroups).find((k) => domainGroups[k].includes(domain)) || '其他';
+export const fmt = (v: number) => v.toLocaleString('en-US');
+export const pct = (v: number | null) => (v == null ? '—' : v.toFixed(1) + '%');
+export const colors = [
+  '#3568ec',
+  '#08aa93',
+  '#ff9138',
+  '#9463ef',
+  '#ed5d83',
+  '#169dc9',
+  '#8492bf',
+  '#ba9445',
+];
