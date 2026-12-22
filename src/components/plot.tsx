@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { init, use, type EChartsCoreOption } from 'echarts/core';
-import { LineChart, RadarChart, HeatmapChart, BarChart } from 'echarts/charts';
+import { LineChart, RadarChart, HeatmapChart, BarChart, ScatterChart } from 'echarts/charts';
 import {
   TooltipComponent,
   GridComponent,
@@ -10,16 +10,19 @@ import {
   RadarComponent,
 } from 'echarts/components';
 import { SVGRenderer } from 'echarts/renderers';
+import { LabelLayout } from 'echarts/features';
 
 use([
   LineChart,
   BarChart,
+  ScatterChart,
   RadarChart,
   HeatmapChart,
   GridComponent,
   TooltipComponent,
   LegendComponent,
   VisualMapComponent,
+  LabelLayout,
   RadarComponent,
   SVGRenderer,
 ]);

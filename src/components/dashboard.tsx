@@ -11,12 +11,14 @@ import { App, EmptyState, useApp, Out } from './common';
 import { Overview, Catalog } from './overview';
 import { Reports, Labs, Inspector } from './reports';
 import { ScoresPage } from './scores';
+import { TrendsPage } from './trends';
 import { Sources } from './sources';
 
 const pages = [
   ['overview', '总览'],
   ['benchmarks', '评测库'],
   ['scores', '模型排行'],
+  ['trends', '模型趋势'],
   ['labs', '实验室'],
   ['reports', '发布报告'],
   ['sources', '数据源'],
@@ -179,6 +181,8 @@ export default function Dashboard({ boot, page }: { boot: Boot; page: string }) 
             <Catalog />
           ) : page === 'scores' ? (
             <ScoresPage />
+          ) : page === 'trends' ? (
+            <TrendsPage />
           ) : page === 'labs' ? (
             <Labs />
           ) : page === 'reports' ? (

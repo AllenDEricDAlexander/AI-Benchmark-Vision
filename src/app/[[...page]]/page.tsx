@@ -5,7 +5,7 @@ import Dashboard from '@/components/dashboard';
 export const dynamic = 'force-dynamic';
 export default async function Page({ params }: { params: Promise<{ page?: string[] }> }) {
   const page = (await params).page?.join('/') || 'overview';
-  if (!['overview', 'benchmarks', 'scores', 'labs', 'reports', 'sources'].includes(page))
+  if (!['overview', 'benchmarks', 'scores', 'trends', 'labs', 'reports', 'sources'].includes(page))
     notFound();
   const boot = getBoot();
   if (!boot)

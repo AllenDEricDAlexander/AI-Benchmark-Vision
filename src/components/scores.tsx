@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import {
+  ChartSpline,
   ArrowDownNarrowWide,
   ArrowUpNarrowWide,
   Scale,
@@ -355,9 +356,31 @@ export function ScoresPage() {
   const { data, waiting } = useJSON<Scores>(id ? '/api/scores?' + query : '');
   const sources = boot.sources.filter((s) => s.scores > 0);
   const group = data?.group;
+  let trendHref = '/trends';
+  if (group && !raw) {
+    if (group.benchmark === 'chatbot_arena' && group.name.includes(' / overall / '))
+      trendHref += '?basis=arena';
+    else if (
+      group.comparable &&
+      data.rows.some((row) => row.reported) &&
+      !['arena', 'arena_history'].includes(group.source)
+    ) {
+      trendHref +=
+        '?' +
+        new URLSearchParams({
+          basis: group.source === 'epoch' ? 'release' : 'record',
+          benchmark: id,
+          protocol: group.id,
+        });
+    }
+  }
   return (
     <>
       <Title name="模型排行" description={fmt(boot.scores) + ' 条成绩 · 仅在相同来源、版本与评测协议内排名'}>
+        <a className="btn" href={trendHref}>
+          <ChartSpline size={16} />
+          {trendHref === '/trends' ? '浏览模型趋势' : '查看趋势'}
+        </a>
         <Seg
           value={raw ? '1' : ''}
           items={[
