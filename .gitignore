@@ -1,0 +1,13 @@
+# Local source samples may have different redistribution terms.
+/data/local/
+/data/cache/
+/data/generated/
+/node_modules/
+/.next/
+/next-env.d.ts
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store

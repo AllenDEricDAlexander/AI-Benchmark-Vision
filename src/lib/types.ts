@@ -1,0 +1,103 @@
+export type Benchmark = {
+  id: string;
+  name: string;
+  domain: string;
+  category: string;
+  aliases: string;
+  released?: string;
+  url?: string;
+  count: number;
+  sources: string[];
+  scored: string[];
+};
+export type DocumentRow = {
+  id: string;
+  lab: string;
+  model: string;
+  url: string;
+  published: string;
+  kind: string;
+  basis: string;
+  compiled_from: string;
+  status: string;
+  source: string;
+  items: string[];
+  tracker: string[];
+};
+export type SourceInfo = {
+  id: string;
+  name: string;
+  author: string;
+  license: string;
+  url: string;
+  terms: string;
+  policy: string;
+  state: string;
+  at: string;
+  description: string;
+  version: string;
+  warnings: string[];
+  benchmarks: number;
+  scores: number;
+  reports: number;
+  artifacts: number;
+  exported: number;
+};
+export type Boot = {
+  saturation: { version: string; benchmark: string; value: number }[];
+  created: string;
+  scope: string;
+  benchmarks: Benchmark[];
+  reports: DocumentRow[];
+  sources: SourceInfo[];
+  models: number;
+  scores: number;
+  exported: number;
+  downloads: { name: string; bytes: number; sha256: string }[];
+};
+export type Group = {
+  id: string;
+  source: string;
+  benchmark: string;
+  name: string;
+  metric: string;
+  unit: string;
+  lower: number;
+  comparable: number;
+  kind: string;
+  version: string;
+  n: number;
+  models: number;
+};
+export type Result = {
+  id: number;
+  groupId?: string;
+  model: string;
+  value: number;
+  organization: string;
+  source_rank?: number;
+  ranking?: number;
+  url: string;
+  reported?: string;
+  verified?: number;
+  notes: string;
+};
+export type Scores = { groups: Group[]; group: Group | null; rows: Result[] };
+export type Details = {
+  description?: string;
+  catalog?: { source: string; original_name: string; url: string }[];
+  notice?: string;
+  files?: { url: string; at: string; sha256: string; bytes: number }[];
+  locations?: { benchmark: string; locator: string }[];
+};
+export type Comparison = {
+  models: string[];
+  axes: {
+    name: string;
+    metric: string;
+    unit: string;
+    key: string;
+    values: number[];
+    percentiles: number[];
+  }[];
+};
